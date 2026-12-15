@@ -1,0 +1,482 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #071321;
+  color: #fff3d7;
+  font:
+    16px/1.65 system-ui,
+    sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #fbd79673;
+  border-radius: 26px;
+  min-height: 46px;
+  background: #0e2237eb;
+  padding: 7px 16px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:hover,
+button:focus-visible {
+  outline: 2px solid #ffdb86;
+  background: #2d4860;
+}
+button:active {
+  scale: 0.97;
+}
+button.gold,
+.gold:hover {
+  background: linear-gradient(#ffe7a3, #e6ac51);
+  color: #172233;
+  font-weight: bold;
+  box-shadow:
+    0 3px #965524,
+    0 6px 18px #0005;
+}
+header,
+footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 4vw;
+  pointer-events: none;
+  text-shadow: 0 2px 6px #000;
+}
+header {
+  top: env(safe-area-inset-top);
+  font-size: 14px;
+}
+footer {
+  bottom: env(safe-area-inset-bottom);
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+}
+header button,
+footer button {
+  pointer-events: auto;
+}
+h1,
+h2,
+b {
+  font-family: "Yu Mincho", "Noto Serif CJK JP", serif;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(22px, 3vw, 38px);
+}
+small {
+  letter-spacing: 0.08em;
+  color: #ffda90;
+}
+nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 10px 0;
+}
+header button {
+  padding: 6px 12px;
+}
+@keyframes light {
+  50% {
+    text-shadow: 0 0 12px gold;
+    color: white;
+  }
+}
+dialog {
+  width: min(100%, 480px);
+  margin: auto;
+  padding: 24px;
+  text-align: center;
+  background: linear-gradient(140deg, #203954, #091828 65%);
+  border: 1px solid #efd08c;
+  border-radius: 18px;
+  box-shadow:
+    0 24px 60px #000a,
+    inset 0 0 0 5px #0d1f32;
+  animation: rise 0.32s;
+}
+@keyframes rise {
+  from {
+    transform: translateY(40px) rotateX(14deg);
+    opacity: 0;
+  }
+}
+p {
+  white-space: pre-line;
+  margin: 12px 0;
+}
+dialog > button {
+  width: 100%;
+  margin: 5px 0;
+}
+h2 {
+  font-size: 24px;
+}
+.paper {
+  background: linear-gradient(115deg, #f8da97, #fff3cf, #efca80);
+  color: #30281e;
+  border-radius: 6px;
+  padding: 14px;
+  margin: 16px auto;
+  box-shadow:
+    0 4px #ac804c,
+    0 12px 22px #0005;
+  transform: perspective(650px) rotateY(-6deg) rotateZ(-2deg);
+  outline: 1px solid #77582e;
+  outline-offset: -7px;
+  animation: turn 0.52s;
+}
+.paper b {
+  font-size: 24px;
+}
+@keyframes turn {
+  from {
+    transform: perspective(650px) rotateY(94deg);
+  }
+}
+.row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.row button {
+  min-width: 46px;
+  padding: 6px 12px;
+}
+.disc {
+  background: linear-gradient(#ffecae, #ab702c 60%, #f0c882);
+  border-radius: 10px;
+  padding: 8px;
+  box-shadow:
+    0 5px #69411e,
+    inset 0 0 0 2px #ffe6a1;
+  margin: 12px 0;
+}
+.disc button {
+  background: none;
+  color: #352111;
+  border: none;
+  font-size: 18px;
+  width: 100%;
+}
+.well {
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  background: #151920;
+  border-radius: 6px;
+  perspective: 340px;
+  box-shadow: 0 2px #fddb8a;
+}
+.roll {
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform 0.23s;
+  height: 100%;
+}
+.roll span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(#16171b, #474445, #111319);
+  font: 32px/52px Georgia;
+  color: ivory;
+  backface-visibility: hidden;
+}
+input {
+  text-align: center;
+  width: 128px;
+  font-size: 20px;
+}
+@keyframes float {
+  from {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(25px, -140px, 100px);
+  }
+}
+@media (max-width: 600px) {
+  header {
+    padding: 12px;
+  }
+  dialog {
+    padding: 18px 14px;
+  }
+  footer {
+    padding: 10px;
+  }
+  nav button {
+    font-size: 14px;
+    padding: 7px 12px;
+  }
+  body.morning header {
+    display: none;
+  }
+}
+@media (max-height: 480px) {
+  header,
+  footer {
+    padding: 4px 12px;
+  }
+  header small {
+    display: none;
+  }
+  nav {
+    margin: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+button {
+  position: relative;
+  -webkit-tap-highlight-color: #ffce6877;
+  user-select: none;
+  -webkit-user-select: none;
+}
+button:active {
+  filter: brightness(1.3);
+}
+.disc button.well {
+  width: 52px;
+  background: #151920;
+  padding: 0;
+  border: 0;
+  display: block;
+  color: white;
+  border-radius: 5px;
+}
+.well span {
+  pointer-events: none;
+}
+.row > div {
+  margin: 0 3px;
+}
+@media (max-height: 540px) {
+  dialog {
+    padding: 14px;
+  }
+}
+@media (max-width: 360px) {
+  header button,
+  footer nav button {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+  header {
+    padding: 10px 7px;
+  }
+  .row {
+    gap: 0;
+  }
+}
+dialog:focus {
+  outline: none;
+}
+@media (max-width: 420px) {
+  footer nav {
+    gap: 4px;
+  }
+  footer nav button {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+}
+@media (max-width: 350px) {
+  footer nav button {
+    font-size: 12px;
+    padding: 5px 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+}
+
+body {
+  color: #fff3d7;
+}
+h1,
+h2 {
+  font-weight: 700;
+}
+.world,
+.day,
+.night,
+.world:after {
+  position: absolute;
+  inset: 0;
+}
+.world {
+  overflow: hidden;
+  touch-action: none;
+}
+.world:after {
+  content: "";
+  background: linear-gradient(
+    #051121c4,
+    transparent 23%,
+    transparent 67%,
+    #041022cf
+  );
+  pointer-events: none;
+}
+.rail {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.night,
+.day {
+  background: center/cover no-repeat url(/night.webp);
+}
+.day {
+  background-image: url(/day.webp);
+  animation: dawn 0.8s ease-out;
+}
+@keyframes dawn {
+  from {
+    opacity: 0.1;
+  }
+}
+.spot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.spot:before {
+  content: "✦";
+  color: #ffcf65;
+  margin-right: 6px;
+}
+dialog {
+  margin: auto;
+  color: inherit;
+  max-height: 92dvh;
+  width: min(94vw, 480px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #0310219c;
+  backdrop-filter: blur(5px);
+}
+dialog:focus {
+  outline: none;
+}
+.caption {
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: #0c192bea;
+  border: 1px solid #eec38380;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+nav button {
+  min-width: 44px;
+}
+.disc button.well {
+  width: 50px;
+  padding: 0;
+  background: #151920;
+  position: relative;
+  display: block;
+}
+.disc button {
+  padding: 0;
+}
+.disc {
+  gap: 8px;
+}
+[role="status"]:not(:empty) {
+  color: #ffdf94;
+  position: sticky;
+  bottom: 0;
+  background: #11253a;
+  padding: 8px;
+}
+input[type="checkbox"] {
+  min-height: 0;
+  width: auto;
+}
+@media (max-width: 550px) {
+  footer nav {
+    gap: 4px;
+  }
+  footer button,
+  header button {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+  .day {
+    background-size: auto 78%;
+  }
+  dialog {
+    padding: 16px;
+  }
+}
+@media (max-width: 360px) {
+  footer button,
+  header button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  header small {
+    font-size: 10px;
+  }
+  .disc {
+    gap: 4px;
+  }
+}
+@media (max-height: 520px) {
+  .caption {
+    display: none;
+  }
+}
+@media (max-height: 660px) {
+  .rail button:first-of-type {
+    top: 56%;
+  }
+  .caption {
+    font-size: 14px;
+    padding: 7px 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+dialog > fieldset > button {
+  width: 100%;
+  margin: 5px 0;
+}

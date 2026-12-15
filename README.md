@@ -6,20 +6,6 @@
 **[年越し終電に乗る](https://keyakizakap-alt.github.io/last-train-2026/)**　・　日本語／1人用／スマホ・PC／登録不要
 
 [![雪の夜の車内。左の座席に小鳥と封筒、中央に車掌の伝言、右に扉の錠がある](docs/carriage.jpg)](https://keyakizakap-alt.github.io/last-train-2026/)
-
-## 小鳥の車掌が、迷い方に合わせてヒントを選ぶ
-
-**公開版では固定の3段階ヒントを使えます。Adaption API との連携は次期版の設計です。**
-
-同じ扉の前でも、時刻表の読み方で迷う人と、日付の繰り上がりで迷う人がいます。次期版では、間違え方に応じて小鳥の車掌が声をかけ分けます。
-
-> 発車時刻をそのまま入力したら「列車に乗っている時間は何分かな？」  
-> 分の繰り上がりで迷ったら「長い針が一周すると、短い針はどう動くかな？」
-
-Adaption に任せるのは、最初の2段階でどの手がかりを示すかの選択です。正解判定と最後のヒントはゲーム内に残し、通信が途切れても脱出できるようにします。
-
-[Adaption API 連携設計を読む](docs/adaption.md)　・　[現在のゲームを遊ぶ](https://keyakizakap-alt.github.io/last-train-2026/)
-
 ## 最初の一歩
 
 1. **「座席を調べる」** を押して、忘れ物を拾います。車内を左右にドラッグして、気になる場所を直接タップすることもできます。
@@ -48,7 +34,19 @@ Adaption に任せるのは、最初の2段階でどの手がかりを示すか�
 
 ## 開発・実演
 
-このリポジトリは [旧リポジトリの公開版](https://github.com/keyakizakap-alt/da-syutsu-game/tree/8ab0e2227ce55b73722bf05872e3d5c40102e4e9) から独立しました。ゲーム本体は [index.html](index.html) にまとまっています。ビルドやAPIキーは不要です。
+React と TypeScript で画面とゲーム進行を分離しました。Tailwind CSS と CSS で車内を描画し、Three.js で封筒・懐中時計・切符を立体表示します。忘れ物を左右にドラッグすると回転します。WebGL が使えない場合も文字の手がかりで脱出できます。
 
-- [ローカル起動・実装の構成・公開前の確認](docs/development.md)
-- [実演ガイドと解答集（ネタバレあり）](docs/demo.md)
+GitHub Pages では端末内保存と固定ヒントを使います。Vercel 向けには Adaption のヒント選択と Supabase の手動バックアップを実装しています。どちらも初期設定ではオフです。
+
+Node.js 24 で以下を実行します。
+
+```sh
+npm ci
+npm test
+npm run build
+npm run dev
+```
+
+- [開発・Pages更新・旧版からの移行](docs/development.md)
+- [Adaption と Supabase の設定](docs/adaption.md)
+- [実演ガイド（解答あり）](docs/demo.md)
