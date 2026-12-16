@@ -480,3 +480,427 @@ dialog > fieldset > button {
   width: 100%;
   margin: 5px 0;
 }
+
+/* ---- 物語モードと適応表示 ---- */
+:root {
+  color-scheme: dark;
+}
+h3 {
+  font-family: "Yu Mincho", "Noto Serif CJK JP", serif;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  margin: 18px 0 6px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+h3:after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid #efd08c55;
+}
+.plate {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  column-gap: 14px;
+  text-align: left;
+  border-bottom: 1px solid #efd08c66;
+  padding-bottom: 10px;
+  margin: 4px 0 12px;
+}
+.plate .no {
+  grid-row: span 2;
+  font:
+    48px/0.9 Georgia,
+    "Yu Mincho",
+    "Noto Serif CJK JP",
+    serif;
+  color: #efd08c;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 0 #6b4a1f;
+}
+.plate small {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
+.plate h2 {
+  font-size: 22px;
+  line-height: 1.3;
+}
+.narration,
+.narration p {
+  text-align: left;
+  margin: 8px 0;
+}
+.talk {
+  text-align: left;
+  border-left: 2px solid #efd08c;
+  padding: 2px 0 2px 12px;
+  color: #ffe9b8;
+}
+.note {
+  text-align: left;
+  font-size: 13px;
+  color: #e9d6ad;
+  margin: 8px 0;
+}
+.ai {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #9fd3ff;
+  margin-bottom: 2px;
+}
+.ticket {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 16px;
+  text-align: left;
+  border: 1px dashed #efd08c99;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 14px 0;
+  background: #0b1b2dcc;
+}
+.ticket > div {
+  display: grid;
+}
+.ticket small {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+.ticket b {
+  font-family: "Yu Mincho", "Noto Serif CJK JP", serif;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+}
+.ticket p {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  padding-top: 6px;
+  border-top: 1px solid #efd08c33;
+  font-size: 13px;
+}
+.meter {
+  display: flex;
+  gap: 3px;
+  margin-top: 4px;
+  width: 96px;
+}
+.meter i {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: #efd08c33;
+}
+.meter i.on {
+  background: #efd08c;
+}
+.choices {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+.choices button {
+  text-align: left;
+  border-radius: 10px;
+  padding: 10px 16px;
+}
+.choices button:before {
+  content: "→ ";
+  content: "→ " / "";
+  color: #efd08c;
+}
+button.link {
+  display: block;
+  margin: 2px 0 6px;
+  min-height: 40px;
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  color: #ffda90;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+button.link:hover,
+button.link:focus-visible {
+  background: none;
+}
+.line {
+  position: relative;
+  list-style: none;
+  margin: 8px 0 12px;
+  padding: 0;
+  text-align: left;
+}
+.line:before {
+  content: "";
+  position: absolute;
+  left: 47px;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  background: linear-gradient(#efd08c, #efd08c44);
+}
+.line li {
+  display: grid;
+  grid-template-columns: 30px 16px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 4px 0;
+}
+.line .no {
+  font: 13px/1 Georgia, serif;
+  letter-spacing: 0.08em;
+  color: #ffda90;
+  text-align: right;
+  padding-top: 13px;
+}
+.line .dot {
+  width: 14px;
+  height: 14px;
+  margin-top: 11px;
+  border-radius: 50%;
+  border: 2px solid #efd08c;
+  background: #091828;
+  position: relative;
+  z-index: 1;
+}
+.line .done .dot {
+  background: #efd08c;
+}
+.line .now .dot {
+  box-shadow: 0 0 0 4px #efd08c40;
+  animation: beacon 1.8s infinite;
+}
+@keyframes beacon {
+  50% {
+    box-shadow: 0 0 0 8px #efd08c10;
+  }
+}
+.line .lock {
+  opacity: 0.45;
+}
+.station {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  width: 100%;
+  min-height: 40px;
+  text-align: left;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  padding: 6px 8px;
+}
+.station b {
+  font-family: "Yu Mincho", "Noto Serif CJK JP", serif;
+  font-size: 17px;
+  letter-spacing: 0.1em;
+}
+.station small {
+  font-size: 12px;
+  color: #e9d6ad;
+  letter-spacing: 0.04em;
+}
+.station[aria-current] {
+  background: #efd08c1f;
+  outline: 1px solid #efd08c88;
+}
+.meta {
+  display: block;
+  padding: 0 8px;
+  font-size: 11px;
+  color: #ffda90;
+}
+.meta:empty {
+  display: none;
+}
+.seg {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  gap: 6px;
+}
+.seg button {
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 14px;
+}
+.seg button[aria-pressed="true"] {
+  background: #efd08c;
+  color: #172233;
+  font-weight: bold;
+}
+.stats {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin: 6px 0;
+  text-align: left;
+}
+.stats dt {
+  color: #ffda90;
+  font-size: 13px;
+}
+.stats dd {
+  margin: 0;
+}
+.frags {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0;
+  display: grid;
+  gap: 6px;
+  counter-reset: frag;
+  text-align: left;
+}
+.frags li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  column-gap: 8px;
+  counter-increment: frag;
+  border-bottom: 1px solid #efd08c26;
+  padding-bottom: 6px;
+}
+.frags li:before {
+  content: counter(frag, decimal-leading-zero);
+  grid-row: span 2;
+  font: 12px/1.8 Georgia, serif;
+  color: #ffda90;
+}
+.frags small {
+  color: #e9d6ad;
+}
+.fragment {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  position: relative;
+}
+.fragment small {
+  color: #6b4a1f;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+.fragment b {
+  font-family: "Yu Mincho", "Noto Serif CJK JP", serif;
+  font-size: 20px;
+}
+.stamp {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #b83428;
+  border: 2px solid #b83428;
+  border-radius: 50%;
+  padding: 10px 6px;
+  transform: rotate(-12deg);
+}
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  border: 1px solid #efd08c80;
+  border-radius: 99px;
+  padding: 1px 10px;
+  margin-bottom: 4px;
+}
+.memo {
+  font-size: 14px;
+  color: #ffe2a6;
+  border-top: 1px dashed #efd08c66;
+  padding-top: 6px;
+}
+.paper mark {
+  background: #f3b34a;
+  color: #2a1d0e;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+dialog fieldset {
+  border: 0;
+  border-top: 1px solid #efd08c55;
+  margin: 14px 0 0;
+  padding: 8px 0 4px;
+  min-width: 0;
+}
+dialog legend {
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: #ffda90;
+  padding: 0 10px;
+  margin: 0 auto;
+}
+dialog fieldset > button {
+  width: 100%;
+  margin: 5px 0;
+}
+.consent {
+  display: block;
+  text-align: left;
+  margin: 8px 0;
+}
+.consent small {
+  display: block;
+  margin-top: 4px;
+  color: #e9d6ad;
+  letter-spacing: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .line .now .dot {
+    animation: none;
+  }
+}
+
+dialog > small.where {
+  display: block;
+}
+.tag {
+  display: table;
+  margin: 2px auto 6px;
+}
+dialog > button.link {
+  width: auto;
+  margin: 0 0 6px;
+  text-align: left;
+}
+.paper small {
+  color: #6b4a1f;
+}
+.seg.two {
+  grid-template-columns: repeat(2, 1fr);
+}
+.ends {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  text-align: left;
+  font-size: 13px;
+}
+.ends li {
+  border: 1px solid #efd08c55;
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: #ffe9b8;
+}
+.ends li.unseen {
+  color: #e9d6ad88;
+  border-style: dashed;
+}
+@media (max-width: 420px) {
+  .ends {
+    grid-template-columns: 1fr;
+  }
+  .plate .no {
+    font-size: 40px;
+  }
+}
